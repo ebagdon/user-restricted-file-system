@@ -12,14 +12,14 @@
    ```
    npm install
    ```
-3. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default configuration arguments you should give the responses shown in the image below along with the region you would like to deploy the app in):
+3. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default configuration arguments you should give the responses shown in the image below along with the region you would like to deploy the app in and your own custom values for the CloudFormation parameters):
    ```
    sam build
    ```
    ```
    sam deploy --guided
    ```
-<img width="663" height="246" alt="image" src="https://github.com/user-attachments/assets/d306680d-edd1-4e29-9f9c-123896e47db9" />
+<img width="802" height="410" alt="Screenshot 2026-12-21 at 11 50 02 AM" src="https://github.com/user-attachments/assets/252ba2a5-001c-4078-9d5c-85d84ca8486b" />
 
 4. Next, open up **src/constants/Config.ts**. The file contains a few placeholder strings. Replace the placeholders with the appropriate values as indicated by the variable names (NOTE: For the API endpoint get the invoke URL for the s3-object-data post method resource on the prod stage).
 5. Finally, build the React app with the following command:
