@@ -19,7 +19,7 @@
    ```
    sam deploy --guided
    ```
-<img width="802" height="410" alt="Screenshot 2026-12-21 at 11 50 02 AM" src="https://github.com/user-attachments/assets/55552958-b1e8-407d-947d-7f436e18f582" />
+<img width="793" height="410" alt="Screenshot 2026-12-21 at 11 57 52 AM" src="https://github.com/user-attachments/assets/8635b131-c3c4-42a8-b999-db1fce456d95" />
 
 4. Next, open up **src/constants/Config.ts**. The file contains a few placeholder strings. Replace the placeholders with the appropriate values as indicated by the variable names (NOTE: For the API endpoint get the invoke URL for the s3-object-data post method resource on the prod stage).
 5. Finally, build the React app with the following command:
