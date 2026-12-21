@@ -14,6 +14,32 @@ Globals:
     Function:
         Timeout: 60
 
+Parameters:
+    FilesBucketName:
+        Description: 'The name of the bucket containing user files.'
+        Type: String
+    WebsiteBucketName:
+        Description: 'The name of the bucket containing the website build.'
+        Type: String
+    WebsiteDistributionOACName:
+        Description: 'The name of the OAC protecting the S3 origin.'
+        Type: String
+    UserPoolName:
+        Description: 'The name of your user pool.'
+        Type: String
+    UserPoolFromEmail:
+        Description: 'The email you want to use for sending MFA emails to users.'
+        Type: String
+    SESEmailIdentityARN:
+        Description: 'The SES email identity ARN corresponding to the email you previously specified.'
+        Type: String
+    UserPoolDomainPrefix:
+        Description: 'The prefix you want to use in the sign in and sign up domain for your user pool.'
+        Type: String
+    UserPoolClientName:
+        Description: "The name for the user pool's client."
+        Type: String
+
 Resources:
     GetS3ObjectDataFunction:
         Type: AWS::Serverless::Function
@@ -50,7 +76,7 @@ Resources:
     FilesBucket:
         Type: AWS::S3::Bucket
         Properties:
-            BucketName: 'REPLACE_WITH_NAME'
+            BucketName: !Ref FilesBucketName
             CorsConfiguration:
                 CorsRules:
                     - AllowedHeaders:
@@ -77,7 +103,7 @@ Resources:
     WebsiteBucket:
         Type: AWS::S3::Bucket
         Properties:
-            BucketName: 'REPLACE_WITH_NAME'
+            BucketName: !Ref WebsiteBucketName
     WebsiteBucketPolicy:
         Type: AWS::S3::BucketPolicy
         Properties:
@@ -118,7 +144,7 @@ Resources:
         Type: AWS::CloudFront::OriginAccessControl
         Properties:
             OriginAccessControlConfig:
-                Name: 'REPLACE_WITH_NAME'
+                Name: !Ref WebsiteDistributionOACName
                 OriginAccessControlOriginType: s3
                 SigningBehavior: always
                 SigningProtocol: sigv4
@@ -127,8 +153,8 @@ Resources:
         Properties:
             EmailConfiguration:
                 EmailSendingAccount: 'DEVELOPER'
-                From: 'REPLACE_WITH_EMAIL'
-                SourceArn: 'REPLACE_WITH_SES_EMAIL_IDENTITY_ARN'
+                From: !Ref UserPoolFromEmail
+                SourceArn: !Ref SESEmailIdentityARN
             Policies:
                 SignInPolicy:
                     AllowedFirstAuthFactors:
@@ -140,11 +166,11 @@ Resources:
                   Name: 's3-prefix'
             UsernameAttributes:
                 - email
-            UserPoolName: 'REPLACE_WITH_NAME'
+            UserPoolName: !Ref UserPoolName
     WebsiteUserPoolDomain:
         Type: AWS::Cognito::UserPoolDomain
         Properties:
-            Domain: REPLACE_WITH_NAME
+            Domain: !Ref UserPoolDomainPrefix
             ManagedLoginVersion: 2
             UserPoolId: !Ref WebsiteUserPool
     WebsiteUserPoolManagedLoginBranding:
@@ -167,7 +193,7 @@ Resources:
                 - !Sub
                   - 'https://${WebsiteDomain}'
                   - WebsiteDomain: !GetAtt WebsiteDistribution.DomainName
-            ClientName: 'REPLACE_WITH_NAME'
+            ClientName: !Ref UserPoolClientName
             ExplicitAuthFlows:
                 - ALLOW_USER_AUTH
             SupportedIdentityProviders:
@@ -175,3 +201,4 @@ Resources:
             UserPoolId: !Ref WebsiteUserPool
             WriteAttributes:
                 - email
+
