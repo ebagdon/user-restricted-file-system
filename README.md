@@ -21,7 +21,7 @@
    ```
 <img width="663" height="246" alt="image" src="https://github.com/user-attachments/assets/d306680d-edd1-4e29-9f9c-123896e47db9" />
 
-4. Next, open up **src/constants/Config.ts**. The file contains a few placeholder strings. Replace these with the appropriate values as indicated by the variable names (NOTE: For the API endpoint get the URL from the post method of the s3-object-data resource on the prod stage).
+4. Next, open up **src/constants/Config.ts**. The file contains a few placeholder strings. Replace the placeholders with the appropriate values as indicated by the variable names (NOTE: For the API endpoint get the URL from the post method of the s3-object-data resource on the prod stage).
 5. Finally, build the React app with the following command:
    ```
    npm run build
