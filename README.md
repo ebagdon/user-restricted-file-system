@@ -12,7 +12,7 @@
    ```
    npm install
    ```
-3. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default arguments you should give the responses shown in the image below along with the region you would like to deploy the app in):
+3. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default configuration arguments you should give the responses shown in the image below along with the region you would like to deploy the app in):
    ```
    sam build
    ```
