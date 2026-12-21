@@ -9,7 +9,7 @@ import { CONFIG } from './constants/Config.ts';
 import './css/Main.css';
 
 const cognitoAuthConfig = {
-    authority: 'https://cognito-idp.REGION_GOES_HERE.amazonaws.com/' + CONFIG.cognitoUserPoolID,
+    authority: 'https://cognito-idp.' + CONFIG.region + '.amazonaws.com/' + CONFIG.cognitoUserPoolID,
     client_id: CONFIG.cognitoAppClientID,
     prompt: 'login',
     redirect_uri: CONFIG.websiteURL,
