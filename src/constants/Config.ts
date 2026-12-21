@@ -1,4 +1,6 @@
 export const CONFIG = {
+    region: 'PUT_REGION_HERE',
+    
     cognitoUserPoolID: 'PUT_ID_HERE',
     cognitoAppClientID: 'PUT_ID_HERE',
 
