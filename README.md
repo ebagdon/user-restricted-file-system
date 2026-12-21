@@ -12,8 +12,7 @@
    ```
    npm install
    ```
-3. In **backend-app/template.yaml** there will be several strings that contain the word **"REPLACE"** with other words to serve as instructions. Search for all these strings and replace all of them with the described contents. **For all replacements you make be sure not to remove any quotes.**
-4. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default arguments you should give the responses shown in the image below):
+3. Open a terminal in the **backend-app/** directory. Then run the following commands to deploy the AWS infrastructure (NOTE: When the deploy command prompts you to set default arguments you should give the responses shown in the image below along with the region you would like to deploy the app in):
    ```
    sam build
    ```
@@ -22,13 +21,13 @@
    ```
 <img width="663" height="246" alt="image" src="https://github.com/user-attachments/assets/d306680d-edd1-4e29-9f9c-123896e47db9" />
 
-5. Next, open up **src/constants/Config.ts**. You will see several strings consisting of text like "PUT HERE." Replace those with the needed values (NOTE: For the API endpoint get the URL from the post method of the s3-object-data resource on the prod stage).
-6. Finally, build the React app with the following command:
+4. Next, open up **src/constants/Config.ts**. The file contains a few placeholder strings. Replace these with the appropriate values as indicated by the variable names (NOTE: For the API endpoint get the URL from the post method of the s3-object-data resource on the prod stage).
+5. Finally, build the React app with the following command:
    ```
    npm run build
    ```
-7. Copy all the contents inside the new **dist/** directory and upload them to the bucket that is named in the template.yaml file as "WebsiteBucket."
-8. **Congratulations!** The app is now ready.
+6. Copy all the contents inside the new **dist/** directory and upload them to the bucket that is named in the template.yaml file as "WebsiteBucket."
+7. **Congratulations!** The app is now ready.
 
 # How to Use
 
