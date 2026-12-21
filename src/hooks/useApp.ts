@@ -82,9 +82,9 @@ export default function useApp() {
         }
     }
 
-    async function getS3KeysAndURLs() {
+    async function getS3ObjectData() {
         try {
-            const response = await fetch(CONFIG.S3KeysAndURLsAPIEndpoint, {
+            const response = await fetch(CONFIG.S3ObjectDataEndpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -113,7 +113,7 @@ export default function useApp() {
         async function processAuthentication() {
             if (auth.isAuthenticated) {
                 setAuthStatus(STRINGS.authSuccessStatus);
-                const response = await getS3KeysAndURLs();
+                const response = await getS3ObjectData();
 
                 if (response) {
                     setAuthStatus(STRINGS.authConnectedStatus);
